@@ -11,7 +11,7 @@
 ### Установка и запуск
 
 ```bash
-git clone https://github.com/ВАШ-НИК/KT1_Zuyev.git
+git clone https://github.com/Danjiche/KT1_Zuyev.git
 cd KT1_Zuyev
 npm install
 npm run dev
