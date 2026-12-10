@@ -1,9 +1,23 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md
 
-## This is NOT the Next.js you know
+## Стек
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS 4
+- shadcn/ui
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Команды
+- `npm run dev` — запуск проекта
+- `npm test` — тесты
+- `npm run build` — сборка
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Правила коммитов
+- Формат: `feat: ...` или `fix: ...`
+- В описании коммита обязательно строка «зачем: ...»
 
-<!-- END:nextjs-agent-rules -->
+## Запреты для агента
+1. Не устанавливать новые пакеты без явного разрешения.
+2. Не менять схему базы данных без файла миграции.
+3. Не трогать файлы `.env*` и не коммитить секреты.
+4. Не выводить в интерфейсе email других учеников.
+5. Не коммитить изменения самостоятельно — только предлагать diff.

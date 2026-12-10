@@ -15,7 +15,6 @@ git clone https://github.com/Danjiche/KT1_Zuyev.git
 cd KT1_Zuyev
 npm install
 npm run dev
-```
 
 Откройте адрес из терминала (обычно http://localhost:3000). PowerShell: при блокировке npm.ps1 используйте npm.cmd. Для Git откройте второй терминал. Измените заголовок в app/page.tsx и цвет --color-primary в app/globals.css руками.
 
