@@ -1,7 +1,7 @@
 import type { Lesson } from "@/lib/mock-schedule";
 
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
-  weekday: "short",
+  weekday: "long",
   day: "numeric",
   month: "long",
 });
