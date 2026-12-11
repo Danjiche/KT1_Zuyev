@@ -1,8 +1,19 @@
 import Link from "next/link";
-import type { Lesson } from "@/lib/mock-schedule";
+
+export interface LiveLesson {
+  id: string;
+  title: string;
+  teacher: string;
+  starts_at: string;
+  duration_minutes: number;
+  capacity: number;
+  price: number;
+  description: string;
+  freeSeats: number;
+}
 
 interface LessonCardProps {
-  lesson: Lesson;
+  lesson: LiveLesson;
 }
 
 export function formatLessonDateTime(iso: string): string {
@@ -24,13 +35,13 @@ export default function LessonCard({ lesson }: LessonCardProps) {
     <article className="flex flex-col justify-between gap-4 rounded-card border border-line bg-surface p-4 shadow-card md:flex-row md:items-center md:p-6">
       <div className="min-w-0 flex-1 space-y-1">
         <p className="text-caption text-secondary">
-          {formatLessonDateTime(lesson.startsAt)} · {lesson.durationMinutes} мин
+          {formatLessonDateTime(lesson.starts_at)} · {lesson.duration_minutes} мин
         </p>
         <h2 className="truncate text-title font-semibold text-ink">
           {lesson.title}
         </h2>
         <p className="text-body text-secondary">
-          Мастер: {lesson.teacher} · Осталось мест: {lesson.spotsLeft}
+          Мастер: {lesson.teacher} · Свободно мест: {lesson.freeSeats} из {lesson.capacity}
         </p>
       </div>
 
@@ -42,7 +53,7 @@ export default function LessonCard({ lesson }: LessonCardProps) {
           href={`/lessons/${lesson.id}`}
           className="rounded-control border border-line bg-canvas px-4 py-2 text-body font-medium text-ink transition-colors hover:bg-muted"
         >
-          Подробнее
+          Открыть
         </Link>
       </div>
     </article>
