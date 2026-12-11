@@ -2,7 +2,7 @@
 
 Веб-приложение для записи на мастер-классы гончарной студии и управления расписанием.
 
-- **Продакшен-деплой:** https://vercel.app
+- **Продакшен-деплой:** https://kt-1-zuyev.vercel.app
 - **Стек:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase (Auth, PostgreSQL, RLS, RPC), Vitest, Playwright.
 
 ## Основные возможности
@@ -21,7 +21,7 @@
 
 ### 2. Установка и настройка окружения
 ```bash
-git clone https://github.com
+git clone https://https://github.com
 cd KT1_Zuyev
 npm install
 ```
