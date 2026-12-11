@@ -87,7 +87,7 @@ export default async function SchedulePage({ searchParams }: HomePageProps) {
         )}
 
         {state === "success" && (
-          <section className="flex flex-col gap-4" aria-label="Список занятий">
+          <section className="flex flex-col gap-6" aria-label="Список занятий">
             {lessons.map((lesson) => (
               <LessonCard key={lesson.id} lesson={lesson} />
             ))}
