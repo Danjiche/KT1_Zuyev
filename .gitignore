@@ -9,3 +9,6 @@ playwright-report/
 coverage/
 .DS_Store
 supabase/.temp/
+
+test-results/
+playwright-report/
