@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createBookingAction, deleteClassAction, updateClassAction } from "@/app/actions";
 import AppHeader from "@/components/AppHeader";
+import BookingButton from "@/components/BookingButton";
 import { formatLessonDateTime } from "@/components/LessonCard";
 import { humanizeDbError } from "@/lib/error-messages";
 import { createClient } from "@/lib/supabase/server";
@@ -115,9 +116,7 @@ export default async function LessonDetailPage({ params, searchParams }: LessonD
 
                 <form action={createBookingAction} className="flex flex-wrap items-center gap-4">
                   <input type="hidden" name="classId" value={lesson.id} />
-                  <button type="submit" className="rounded-control bg-primary px-6 py-2 text-body font-medium text-on-primary transition-colors hover:bg-primary-hover">
-                    Записаться на занятие
-                  </button>
+                  <BookingButton freeSeats={freeSeats} />
                   <Link href="/bookings" className="rounded-control border border-line bg-canvas px-4 py-2 text-body font-medium text-ink transition-colors hover:bg-muted">
                     Перейти в «Мои записи»
                   </Link>
