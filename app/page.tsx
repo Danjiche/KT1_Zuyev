@@ -66,7 +66,7 @@ export default async function SchedulePage({ searchParams }: HomePageProps) {
 
       <main className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
         <div className="mb-6 flex flex-col gap-2">
-          <h1 className="text-display font-semibold text-ink">Расписание занятий (тестовая поломка для проверки отката)</h1>
+          <h1 className="text-display font-semibold text-ink">Расписание занятий</h1>
           <p className="text-body text-secondary">
             {role === "admin"
               ? "Управление расписанием студии: добавление, редактирование и удаление мастер-классов"
