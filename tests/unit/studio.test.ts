@@ -71,3 +71,13 @@ describe("LessonCard и форматирование расписания", () =
     expect(html).toContain('href="/lessons/lesson-101"');
   });
 });
+
+import BookingButton from "@/components/BookingButton";
+
+describe("BookingButton — состояние кнопки при отсутствии мест", () => {
+  test("блокирует кнопку (disabled), когда свободных мест 0", () => {
+    const html = renderToStaticMarkup(createElement(BookingButton, { freeSeats: 0 }));
+    expect(html).toContain("disabled");
+    expect(html).toContain("Мест нет");
+  });
+});
