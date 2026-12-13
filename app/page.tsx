@@ -3,11 +3,12 @@ import { redirect } from "next/navigation";
 import { createClassAction } from "@/app/actions";
 import AppHeader from "@/components/AppHeader";
 import LessonCard, { type LiveLesson } from "@/components/LessonCard";
+import LessonRecommender from "@/components/LessonRecommender";
 import { humanizeDbError } from "@/lib/error-messages";
 import { createClient } from "@/lib/supabase/server";
 
 interface HomePageProps {
-  searchParams: Promise<{ state?: string; notice?: string; formError?: string }>;
+  searchParams: Promise<{ state?: string; llm?: string; notice?: string; formError?: string }>;
 }
 
 export default async function SchedulePage({ searchParams }: HomePageProps) {
@@ -79,6 +80,8 @@ export default async function SchedulePage({ searchParams }: HomePageProps) {
             {params.notice}
           </div>
         )}
+
+        {role === "student" && <LessonRecommender forcedState={params.llm} />}
 
         {role === "admin" && (
           <section className="mb-8 rounded-card border border-line bg-surface p-6 shadow-card">
