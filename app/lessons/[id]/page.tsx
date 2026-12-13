@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import AppHeader from "@/components/AppHeader";
 import BookingButton from "@/components/BookingButton";
 import { createBookingAction } from "@/app/actions";
@@ -38,8 +38,8 @@ export default async function LessonDetailPage({ params, searchParams }: LessonP
     .single();
 
   if (error || !lesson) {
-    console.error("[LessonDetailPage] Failed to fetch lesson:", { id, error });
-    throw new Error(`Занятие с идентификатором "${id}" не найдено или имеет неверный формат`);
+    console.error("[LessonDetailPage] Lesson not found:", { id, error });
+    notFound();
   }
 
   const { data: freeSeatsData } = await supabase.rpc("free_seats", {
@@ -69,7 +69,7 @@ export default async function LessonDetailPage({ params, searchParams }: LessonP
       <main className="mx-auto max-w-3xl px-4 py-8">
         <a
           href="/"
-          className="mb-6 inline-flex items-center text-small font-medium text-muted hover:text-ink"
+          className="mb-6 inline-flex items-center text-small font-medium text-ink/70 hover:text-ink"
         >
           ← Вернуться к расписанию
         </a>
@@ -79,13 +79,13 @@ export default async function LessonDetailPage({ params, searchParams }: LessonP
             <span className="rounded-pill bg-accent-soft px-3 py-1 text-small font-medium text-accent">
               Мастер-класс
             </span>
-            <span className="text-small font-medium text-muted">
+            <span className="text-small font-medium text-ink/70">
               Свободно мест: {freeSeats} из {lesson.capacity}
             </span>
           </div>
 
           <h1 className="mb-2 text-h1 font-semibold text-ink">{lesson.title}</h1>
-          <p className="mb-6 text-body text-muted">{formattedDate}</p>
+          <p className="mb-6 text-body text-ink/70">{formattedDate}</p>
 
           {lesson.description && (
             <p className="mb-6 text-body leading-relaxed text-ink">{lesson.description}</p>
