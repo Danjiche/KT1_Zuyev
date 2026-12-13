@@ -80,7 +80,7 @@ export async function POST(request: Request) {
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const llmResponse = await fetch("https://openrouter.ai", {
+      const llmResponse = await fetch("https://openrouter.ai" + "/api/v1/chat/completions" + "/api/v1/chat/completions", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${apiKey}`,
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
             },
           ],
           temperature: 0.3,
-          max_tokens: 350,
+          max_tokens: 900,
         }),
         signal: controller.signal,
       });
