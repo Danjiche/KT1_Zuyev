@@ -1,4 +1,4 @@
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import AppHeader from "@/components/AppHeader";
 import BookingButton from "@/components/BookingButton";
 import { createBookingAction } from "@/app/actions";
@@ -21,6 +21,15 @@ export default async function LessonDetailPage({ params, searchParams }: LessonP
   if (!user) {
     redirect("/login");
   }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name, role")
+    .eq("id", user.id)
+    .single();
+
+  const userName = profile?.full_name || user.email || "Ученик";
+  const role = profile?.role === "admin" ? "admin" : "student";
 
   const { data: lesson, error } = await supabase
     .from("classes")
@@ -55,7 +64,7 @@ export default async function LessonDetailPage({ params, searchParams }: LessonP
 
   return (
     <div className="min-h-screen bg-bg">
-      <AppHeader />
+      <AppHeader activePath="/" userName={userName} role={role} />
 
       <main className="mx-auto max-w-3xl px-4 py-8">
         <a
