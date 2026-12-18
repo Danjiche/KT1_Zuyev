@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
+const OPENROUTER_URL = "https://openrouter.ai" + "/api/v1/chat/completions";
+const MODELS = [
+  "openrouter/free",
+  "google/gemma-3-27b-it:free",
+  "meta-llama/llama-3.3-70b-instruct:free",
+];
+
 const SYSTEM_PROMPT = `Ты — доброжелательный администратор-консультант гончарной студии «Глина · Студия».
 Твоя единственная задача — помочь ученику выбрать подходящий мастер-класс ТОЛЬКО из переданного списка актуальных занятий студии.
 
@@ -32,7 +39,8 @@ export async function POST(request: Request) {
       });
     }
 
-    const apiKey = process.env.OPENROUTER_API_KEY;
+    const rawKey = process.env.OPENROUTER_API_KEY?.trim();
+    const apiKey = rawKey?.replace(/^sk-or-v1-sk-or-v1-/, "sk-or-v1-");
     if (!apiKey) {
       return NextResponse.json(
         { error: "Сервис подбора временно недоступен (не задан ключ модели)." },
@@ -80,46 +88,52 @@ export async function POST(request: Request) {
     const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const llmResponse = await fetch("https://openrouter.ai" + "/api/v1/chat/completions" + "/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://vercel.app",
-          "X-Title": "Glina Studio",
-        },
-        body: JSON.stringify({
-          model: "openrouter/free",
-          messages: [
-            { role: "system", content: SYSTEM_PROMPT },
-            {
-              role: "user",
-              content: `Актуальное расписание студии (JSON):\n${JSON.stringify(enrichedClasses, null, 2)}\n\nЗапрос ученика:\n${query}`,
-            },
-          ],
-          temperature: 0.3,
-          max_tokens: 900,
-        }),
-        signal: controller.signal,
-      });
+      let lastStatus = 502;
+      let lastErrText = "";
 
-      clearTimeout(timeoutId);
+      for (const model of MODELS) {
+        const llmResponse = await fetch(OPENROUTER_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://vercel.app",
+            "X-Title": "Glina Studio",
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: "system", content: SYSTEM_PROMPT },
+              {
+                role: "user",
+                content: `Актуальное расписание студии (JSON):\n${JSON.stringify(enrichedClasses, null, 2)}\n\nЗапрос ученика:\n${query}`,
+              },
+            ],
+            temperature: 0.3,
+            max_tokens: 900,
+          }),
+          signal: controller.signal,
+        });
 
-      if (!llmResponse.ok) {
-        const errText = await llmResponse.text();
-        console.error("[/api/recommend] OpenRouter error:", llmResponse.status, errText);
-        return NextResponse.json(
-          { error: "Модель временно не смогла сформировать ответ. Попробуйте ещё раз." },
-          { status: 502 },
-        );
+        if (llmResponse.ok) {
+          clearTimeout(timeoutId);
+          const data = await llmResponse.json();
+          const recommendation =
+            data?.choices?.[0]?.message?.content?.trim() ||
+            "Не удалось получить рекомендацию. Попробуйте переформулировать запрос.";
+          return NextResponse.json({ recommendation });
+        }
+
+        lastStatus = llmResponse.status;
+        lastErrText = await llmResponse.text();
+        console.error(`[/api/recommend] OpenRouter error (${model}):`, lastStatus, lastErrText);
       }
 
-      const data = await llmResponse.json();
-      const recommendation =
-        data?.choices?.[0]?.message?.content?.trim() ||
-        "Не удалось получить рекомендацию. Попробуйте переформулировать запрос.";
-
-      return NextResponse.json({ recommendation });
+      clearTimeout(timeoutId);
+      return NextResponse.json(
+        { error: "Модель временно не смогла сформировать ответ. Попробуйте ещё раз." },
+        { status: 502 },
+      );
     } catch (err: unknown) {
       clearTimeout(timeoutId);
       if (err instanceof Error && err.name === "AbortError") {
