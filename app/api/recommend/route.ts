@@ -3,9 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 
 const OPENROUTER_URL = "https://openrouter.ai" + "/api/v1/chat/completions";
 const MODELS = [
-  "openrouter/free",
   "google/gemma-3-27b-it:free",
   "meta-llama/llama-3.3-70b-instruct:free",
+  "openrouter/free",
 ];
 
 const SYSTEM_PROMPT = `Ты — доброжелательный администратор-консультант гончарной студии «Глина · Студия».
@@ -118,10 +118,10 @@ export async function POST(request: Request) {
         if (llmResponse.ok) {
           clearTimeout(timeoutId);
           const data = await llmResponse.json();
-          const recommendation =
-            data?.choices?.[0]?.message?.content?.trim() ||
-            "Не удалось получить рекомендацию. Попробуйте переформулировать запрос.";
-          return NextResponse.json({ recommendation });
+          const recommendation = data?.choices?.[0]?.message?.content?.trim();
+          if (recommendation) {
+            return NextResponse.json({ recommendation });
+          }
         }
 
         lastStatus = llmResponse.status;
