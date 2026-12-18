@@ -118,7 +118,7 @@ export default async function LessonDetailPage({ params, searchParams }: LessonP
               </div>
             ) : (
               <form action={createBookingAction}>
-                <input type="hidden" name="class_id" value={lesson.id} />
+                <input type="hidden" name="classId" value={lesson.id} />
                 <BookingButton freeSeats={freeSeats} />
               </form>
             )}
